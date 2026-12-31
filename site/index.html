@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Joel Rindfleisch</title>
+		<meta
+			name="description"
+			content="Joel Rindfleisch, Senior Staff Software Engineer (Payments) at John Deere Financial."
+		/>
+		<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Londrina+Shadow&display=swap"
+		/>
+		<link rel="stylesheet" href="style.css" />
+		<!-- Without JavaScript, show every section instead of an empty prompt. -->
+		<noscript>
+			<style>
+				.output[hidden] {
+					display: block;
+				}
+			</style>
+		</noscript>
+		<script src="script.js" defer></script>
+	</head>
+	<body>
+		<header>
+			<h1>Joel Rindfleisch<span class="wide-only"> Dot Com</span></h1>
+		</header>
+
+		<main>
+			<div class="window">bash</div>
+			<div class="bash">
+				<p class="instructions">
+					Press 'E' for employment information<br />
+					Press 'S' for school information<br />
+					Press 'C' for contact information<br />
+					Press 'X' to clear
+				</p>
+
+				<div aria-live="polite">
+					<!--
+						Each row is: start date (Unix epoch seconds, real date on hover) | place | role.
+						--accent is the color of the place name.
+					-->
+					<section class="output" data-command="e" aria-label="Employment" hidden>
+						<div>&gt; joelrindfleisch $ e</div>
+						<div class="row" style="--accent: #009ceb">
+							<time datetime="2023-06-01" data-tip="6/1/2023 - present" tabindex="0">1685628000</time> |
+							<span class="place">John Deere Financial</span> |
+							<span class="role">Senior Staff Software Engineer (Payments)</span>
+						</div>
+						<div class="row" style="--accent: darkorange">
+							<time datetime="2021-08-02" data-tip="8/2/2021" tabindex="0">1627907400</time> |
+							<span class="place">Stash</span> |
+							<span class="role">Senior Software Engineer</span>
+						</div>
+						<div class="row" style="--accent: darkgreen">
+							<time datetime="2019-06-01" data-tip="6/1/2019" tabindex="0">1559397600</time> |
+							<span class="place">Dwolla</span> |
+							<span class="role">Senior Software Engineer</span>
+						</div>
+						<div class="row" style="--accent: limegreen">
+							<time datetime="2015-08-26" data-tip="8/26/2015" tabindex="0">1440597600</time> |
+							<span class="place">John Deere</span> |
+							<span class="role">Senior Software Developer / Dev Lead</span>
+						</div>
+						<div class="row" style="--accent: red">
+							<time datetime="2014-01-06" data-tip="1/6/2014" tabindex="0">1389020400</time> |
+							<span class="place">DuPont Pioneer</span> |
+							<span class="role">Senior Software Developer</span>
+						</div>
+						<div class="row" style="--accent: gold">
+							<time datetime="2011-05-09" data-tip="5/9/2011" tabindex="0">1304949600</time> |
+							<span class="place">ADP</span> |
+							<span class="role">Associate Application Developer</span>
+						</div>
+						<br />
+					</section>
+
+					<section class="output" data-command="s" aria-label="School" hidden>
+						<div>&gt; joelrindfleisch $ s</div>
+						<div class="row" style="--accent: darkgreen">
+							<time datetime="2015-12-18" data-tip="12/18/2015" tabindex="0">1450461600</time> |
+							<span class="place">NDSU</span> |
+							<span class="role">Masters of Software Engineering</span>
+						</div>
+						<div class="row" style="--accent: darkred">
+							<time datetime="2010-05-14" data-tip="5/14/2010" tabindex="0">1273856400</time> |
+							<span class="place">Iowa State University</span> |
+							<span class="role">Management Information Systems</span>
+						</div>
+					</section>
+
+					<section class="output" data-command="c" aria-label="Contact" hidden>
+						<div>&gt; joelrindfleisch $ c</div>
+						<div class="row" style="--accent: dodgerblue">
+							<span class="place">LinkedIn</span> |
+							<a href="https://www.linkedin.com/in/joelrindfleisch" target="_blank" rel="me noopener">https://www.linkedin.com/in/joelrindfleisch</a>
+						</div>
+						<div class="row" style="--accent: dodgerblue">
+							<span class="place">GitHub</span> |
+							<a href="https://github.com/joelrindfleisch" target="_blank" rel="me noopener">https://github.com/joelrindfleisch</a>
+						</div>
+					</section>
+				</div>
+
+				<div>&gt; joelrindfleisch $ <span class="cursor" aria-hidden="true">_</span></div>
+			</div>
+
+			<div class="keys">
+				<button class="key" type="button" data-key="e" aria-label="E: employment">E</button>
+				<button class="key" type="button" data-key="s" aria-label="S: school">S</button>
+				<button class="key" type="button" data-key="c" aria-label="C: contact">C</button>
+				<button class="key" type="button" data-key="x" aria-label="X: clear">X</button>
+			</div>
+		</main>
+
+		<footer>© Joel Rindfleisch <span id="year"></span></footer>
+	</body>
+</html>

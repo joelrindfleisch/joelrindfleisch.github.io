@@ -1,38 +1,12 @@
-# create-svelte
+# joelrindfleisch.github.io
 
-Everything you need to build a Svelte project, powered by [`create-svelte`](https://github.com/sveltejs/kit/tree/master/packages/create-svelte).
+My splash page, styled as a bash prompt: <https://joelrindfleisch.github.io>
 
-## Creating a project
+It is plain HTML, CSS and JavaScript in [`site/`](site), with no dependencies and no build step.
 
-If you're seeing this, you've probably already done this step. Congrats!
+- **Preview:** open `site/index.html` in a browser.
+- **Edit jobs, schools and links:** change the rows in `site/index.html`.
+- **Deploy:** push to `master`. The [deploy workflow](.github/workflows/deploy.yml) publishes `site/` to
+  GitHub Pages, and can also be run by hand from the Actions tab.
 
-```bash
-# create a new project in the current directory
-npm init svelte
-
-# create a new project in my-app
-npm init svelte my-app
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```bash
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```bash
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.
+The deploy needs **Settings → Pages → Source** set to **GitHub Actions**.
