@@ -1,0 +1,171 @@
+body {
+	margin: 0;
+}
+
+header {
+	background: #71eeb8;
+	padding: 2rem 13.02%;
+}
+
+h1 {
+	margin: 0;
+	font-family: 'Londrina Shadow', cursive;
+}
+
+main,
+footer {
+	max-width: 960px;
+	margin: 0 auto;
+}
+
+footer {
+	margin-top: 40px;
+	text-align: center;
+	font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Terminal */
+
+.window,
+.bash {
+	width: 80%;
+	margin-left: 10%;
+	font-family: 'IBM Plex Mono', monospace;
+}
+
+.window {
+	margin-top: 20px;
+	padding: 2px;
+	background: lightgray;
+	text-align: center;
+}
+
+.bash {
+	min-height: 400px;
+	padding: 10px 2px;
+	background: black;
+	color: white;
+	overflow-wrap: anywhere;
+}
+
+.instructions {
+	margin: 0 0 5px;
+	padding-left: 10px;
+}
+
+.row {
+	margin-left: 5px;
+}
+
+.place {
+	color: var(--accent);
+}
+
+.role {
+	color: magenta;
+}
+
+.row a {
+	color: #71eeb8;
+}
+
+.cursor {
+	animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+	0%,
+	100% {
+		color: white;
+	}
+	25%,
+	50% {
+		color: transparent;
+	}
+}
+
+/* Epoch dates, with the readable date on hover, focus or tap */
+
+time {
+	position: relative;
+	display: inline-block;
+	color: dodgerblue;
+}
+
+time::after {
+	content: attr(data-tip);
+	position: absolute;
+	bottom: 100%;
+	left: 0;
+	z-index: 1;
+	padding: 5px 10px;
+	border: 1px solid #555;
+	border-radius: 6px;
+	background: black;
+	color: white;
+	white-space: nowrap;
+	visibility: hidden;
+}
+
+time:hover::after,
+time:focus::after {
+	visibility: visible;
+}
+
+/* Keyboard */
+
+.keys {
+	display: flex;
+	justify-content: flex-end;
+	width: 86%;
+	margin: -10px 0 0 7%;
+}
+
+.key {
+	box-sizing: border-box;
+	width: 80px;
+	height: 80px;
+	margin: 0 8px;
+	padding: 0;
+	border: 1px solid #f2f2f2;
+	border-radius: 10px;
+	background: linear-gradient(#f9f9f9 0%, #d2d2d2 80%, #c0c0c0 100%);
+	color: #555;
+	font: 22px sans-serif;
+	text-shadow: 0 0.5px 1px #777, 0 2px 6px #f2f2f2;
+	cursor: pointer;
+	transition: box-shadow 0.3s ease, transform 0.15s ease;
+	box-shadow: 0 0 1px #888, 0 1px 0 #fff, 0 6px 0 #c0c0c0, 0 8px 17px #4446, 2px 1px 4px #4444,
+		-2px 1px 4px #4444, 0 9px 16px #4441;
+}
+
+.key:hover,
+.key:focus {
+	transform: translateY(2px);
+	box-shadow: 0 0 1px #888, 0 1px 0 #fff, 0 4px 0 #c0c0c0, 0 2px 35px #4445, 2px 2px 4px #4444,
+		-2px 2px 4px #4444, 0 7px 4px #4441;
+}
+
+.key:active {
+	transform: translateY(4px);
+	box-shadow: 0 0 1px #888, 0 1px 0 #fff, 0 0 30px #4442, 2px 2px 4px #4444, -2px 2px 4px #4444,
+		0 0 4px #4444;
+}
+
+.key:focus-visible,
+time:focus-visible {
+	outline: 2px solid dodgerblue;
+	outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+	.wide-only {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cursor {
+		animation: none;
+	}
+}
